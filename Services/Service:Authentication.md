@@ -3,7 +3,8 @@
 The authentication service aims to authenticate a user based on a username and a password.
 
 ## Protocol
-### Message
+### Authenticate
+#### query
 ```json
     {
         "service":"auth",
@@ -14,8 +15,8 @@ The authentication service aims to authenticate a user based on a username and a
         }
     }
 ```
-### Answers
-#### Success
+#### answers
+##### Success
 ```json
     {
         "service": "auth",
@@ -25,7 +26,7 @@ The authentication service aims to authenticate a user based on a username and a
         }
     }
 ```
-#### Failure
+##### Failure
 ```json
     {
         "service": "auth",
@@ -35,9 +36,42 @@ The authentication service aims to authenticate a user based on a username and a
         }
     }
 ```
-
+### Create User
+#### query
+```json
+    {
+        "service":"auth",
+        "func":"CreateUser",
+        "data":{
+            "user": "username",
+            "password": "userPassword",
+            "email": "my.email@server.com"
+        }
+    }
+```
+#### answers
+##### success
+```json
+    {
+        "service":"auth",
+        "func":"CreateUser",
+        "data":{
+            "created": true
+        }
+    }
+```
+##### failure
+```json
+    {
+        "service":"auth",
+        "func":"CreateUser",
+        "data":{
+            "created": false
+            "err": "ErrorDetails"
+        }
+    }
+```
 ## Implementation
-
 ```js
     var cmdAuthenticate = new diya.auth.Authenticate("MyUser", "MyPassword", function(authenticated){
         if(authenticated){
@@ -47,5 +81,5 @@ The authentication service aims to authenticate a user based on a username and a
         }
     });
 
-    node.exec(cmdAuthenticate);
+    session.exec(cmdAuthenticate);
 ```
